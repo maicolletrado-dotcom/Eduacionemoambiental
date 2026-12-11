@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Taller docente · Ciencia con Emoción</title>
+<style>
+:root{--bg:#0e1430;--bg2:#1b1f4a;--card:#171d42;--line:#2c3566;--tx:#eef1ff;--mut:#a9b1dc;--acc:#22b8f0;--acc2:#ffc93c;--bad:#ff6b6b;--ok:#22c58b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+body{padding:0 16px 40px}
+.wrap{max-width:560px;margin:0 auto}
+h1{font-size:1.45rem;line-height:1.2;margin:22px 0 6px}
+h2{font-size:1.15rem;margin:18px 0 8px}
+p{line-height:1.5;margin:8px 0}
+.mut{color:var(--mut);font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:1.05rem;font-weight:700;background:var(--acc);color:#06122b;cursor:pointer}
+.btn:disabled{opacity:.4}
+.btn.sec{background:transparent;border:1px solid var(--line);color:var(--tx)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{background:#10163a;border:2px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;font-size:.82rem;color:var(--tx);cursor:pointer;line-height:1.25}
+.chip .em{display:block;font-size:1.6rem;margin-bottom:2px}
+.chip.on{border-color:var(--acc2);background:#272a5c;transform:scale(1.03)}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg),rgba(14,20,48,.92));padding:10px 0 8px}
+.bar{height:6px;background:#26306a;border-radius:6px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.sit{font-size:1.02rem;line-height:1.5}
+.sit b{display:block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--acc2);margin-bottom:4px}
+.int{display:none;gap:8px;margin-top:12px}.int.show{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;bottom:10px;background:rgba(14,20,48,.94);padding:8px;border-radius:14px;border:1px solid var(--line)}
+.int button{border:0;border-radius:12px;padding:14px 4px;font-weight:700;font-size:.95rem;cursor:pointer;color:#06122b}
+.hb{display:grid;grid-template-columns:92px 1fr 40px;align-items:center;gap:8px;margin:7px 0;font-size:.85rem}
+.hb .tr{position:relative;height:14px;background:#10163a;border-radius:7px}
+.hb .tr::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#5a6499}
+.hb .fl{position:absolute;top:0;bottom:0;border-radius:7px}
+.hb .v{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;background:#232a5c;border-radius:999px;padding:3px 10px;font-size:.78rem;margin:2px 4px 2px 0}
+.row{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:.9rem}
+.row:first-child{border-top:0}.row .e{font-size:1.5rem}
+.gbar{display:grid;grid-template-columns:96px 1fr 28px;gap:6px;align-items:center;font-size:.8rem;margin:4px 0}
+.gbar i{display:block;height:12px;border-radius:6px}
+input[type=range]{width:100%;accent-color:var(--acc2)}
+.hide{display:none!important}
+.note{font-size:.8rem;color:var(--mut);border-left:3px solid var(--line);padding-left:10px;margin-top:12px}
+</style></head><body><div class="wrap">
+
+<section id="s-intro">
+  <h1>🧠 Siente, piensa, responde</h1>
+  <p class="mut">Taller docente · Proyecto <b>Ciencia con Emoción</b> · Colegio Juan Luis Londoño I.E.D.</p>
+  <div class="card">
+    <p>Vas a hacer, en <b>5 minutos</b>, lo mismo que hicieron nuestros estudiantes: <b>nombrar cómo te sientes</b>, reaccionar a <b>10 situaciones</b> sobre cambio climático, racionamientos de agua y luz y su efecto en tu vida como docente, y descubrir <b>qué pasa en tu cuerpo</b> mientras lo haces.</p>
+    <p>🔒 <b>Es totalmente anónimo.</b> No se pide nombre ni correo; solo se guarda la emoción y su intensidad.</p>
+  </div>
+  <button class="btn" id="go">Empezar</button>
+  <p class="note">Las respuestas aparecen en tiempo real en la pantalla del salón.</p>
+</section>
+
+<section id="s-chk" class="hide">
+  <h1>¿Cómo te sientes hoy?</h1>
+  <p class="mut">Elige la emoción que mejor describe tu momento actual.</p>
+  <div class="chips" id="chk-chips"></div>
+  <div class="card"><b>Intensidad: <span id="chk-int-v">5</span>/10</b><input type="range" id="chk-int" min="1" max="10" value="5"></div>
+  <button class="btn" id="chk-ok" disabled>Registrar mi emoción</button>
+</section>
+
+<section id="s-chkres" class="hide"></section>
+
+<section id="s-sit" class="hide">
+  <div class="top"><div class="mut" id="sit-n" style="margin-bottom:6px"></div><div class="bar"><i id="sit-bar" style="width:0"></i></div></div>
+  <div class="card sit" id="sit-text"></div>
+  <p class="mut" style="margin:4px 2px">¿Qué sientes ante esta situación?</p>
+  <div class="chips" id="sit-chips"></div>
+  <div class="int" id="sit-int">
+    <button style="background:#9be3ff" data-i="3">Suave</button>
+    <button style="background:#ffd35c" data-i="6">Media</button>
+    <button style="background:#ff8a6b" data-i="9">Fuerte</button>
+  </div>
+  <p class="mut" id="sit-hint" style="text-align:center;margin-top:12px">Toca una emoción y luego su intensidad para continuar.</p>
+</section>
+
+<section id="s-end" class="hide"></section>
+</div>
+<script src="taller-config.js"></script>
+<script>
+const EMOS = [{"k":"calma","e":"😌","l":"Calma","c":"#22B8F0","v":[-0.5,-0.4,0,0.5,0.3,0.3],"f":"Permite pensar con claridad y recuperar energía.","s":"Mantén rutinas de sueño y haz pausas de respiración.","h":"Respirar lento (unas 6 respiraciones por minuto) activa el nervio vago y el sistema parasimpático, que frena el ritmo del corazón."},{"k":"alegria","e":"😄","l":"Alegría","c":"#FFC93C","v":[-0.3,0.1,0.7,0.6,0.3,0],"f":"Refuerza los vínculos y las conductas que nos hacen bien.","s":"Compártela: celebrar en grupo la multiplica.","h":"Reír y jugar libera endorfinas, moléculas que el cuerpo produce y que ayudan a aliviar el dolor y a mejorar el ánimo."},{"k":"curiosidad","e":"🤔","l":"Curiosidad","c":"#FF9F43","v":[0,0.2,0.8,0.1,0,-0.1],"f":"Impulsa a explorar, preguntar y aprender.","s":"Haz preguntas y busca datos confiables.","h":"Estar curioso por una respuesta activa el circuito de recompensa del cerebro y mejora la memoria de lo que aprendes."},{"k":"esperanza","e":"🌱","l":"Esperanza","c":"#22C58B","v":[-0.2,0,0.5,0.6,0.4,0],"f":"Nos mantiene en movimiento hacia un futuro mejor.","s":"Conviértela en un plan con pasos pequeños.","h":"Tener un plan de acción reduce la sensación de falta de control, uno de los mayores disparadores del estrés."},{"k":"gratitud","e":"🙏","l":"Gratitud","c":"#FF7EB6","v":[-0.4,-0.2,0.3,0.5,0.7,0.1],"f":"Fortalece los lazos con quienes nos cuidan.","s":"Escribe tres cosas buenas de tu día.","h":"Sentirte agradecido y conectado con otros se asocia con oxitocina, la hormona del apego y la confianza."},{"k":"orgullo","e":"😎","l":"Orgullo","c":"#A66CFF","v":[-0.2,0.2,0.8,0.4,0.2,0],"f":"Señala que un esfuerzo valió la pena.","s":"Reconoce también el esfuerzo de los demás.","h":"Lograr una meta activa el sistema de recompensa y libera dopamina, que refuerza repetir la conducta."},{"k":"asombro","e":"🤩","l":"Asombro","c":"#5B8CFF","v":[0,0.4,0.6,0.2,0.3,-0.1],"f":"Nos conecta con algo más grande que nosotros.","s":"Sal a observar un cielo, un árbol o un insecto.","h":"El asombro ante la naturaleza o el espacio se asocia con sentirse parte de algo más grande y con pensar menos en uno mismo."},{"k":"preocupacion","e":"😟","l":"Preocupación","c":"#9B7BFF","v":[0.6,0.3,-0.1,-0.3,0,-0.3],"f":"Avisa de un riesgo para que nos preparemos.","s":"Pregúntate: ¿qué sí depende de mí hoy y qué no?","h":"Preocuparse en dosis pequeñas libera algo de cortisol y te mantiene alerta; el problema aparece cuando se vuelve constante."},{"k":"ansiedad","e":"😰","l":"Ansiedad","c":"#FF8A5C","v":[0.8,0.6,-0.2,-0.4,-0.1,-0.5],"f":"Activa el cuerpo ante una amenaza posible.","s":"Respira lento, nombra lo que sientes y háblalo con alguien.","h":"En la ansiedad, la amígdala detecta amenaza y activa el eje HHS (hipotálamo–hipófisis–suprarrenal): el cuerpo libera cortisol."},{"k":"miedo","e":"😨","l":"Miedo","c":"#7A4DD8","v":[0.7,0.9,-0.2,-0.3,-0.1,-0.4],"f":"Protege ante un peligro inmediato.","s":"Busca un lugar seguro y a alguien de confianza.","h":"El miedo activa en milisegundos la respuesta de \"lucha o huida\": la adrenalina acelera el corazón y envía más sangre a los músculos."},{"k":"tristeza","e":"😢","l":"Tristeza","c":"#3E6BD9","v":[0.4,-0.1,-0.5,-0.7,-0.1,0.1],"f":"Señala una pérdida y pide apoyo.","s":"Permítete sentirla y busca compañía.","h":"La tristeza se ha asociado con menor actividad de serotonina y dopamina, pero no es una enfermedad: es una emoción normal ante una pérdida."},{"k":"enojo","e":"😠","l":"Enojo","c":"#E03E3E","v":[0.5,0.8,0.3,-0.4,-0.3,-0.3],"f":"Marca que algo se percibe como injusto.","s":"Pausa, cuenta hasta diez y luego expresa con claridad.","h":"El enojo activa adrenalina y noradrenalina: sube la presión arterial y el cuerpo se prepara para actuar."},{"k":"frustracion","e":"😤","l":"Frustración","c":"#E8590C","v":[0.6,0.5,-0.3,-0.4,-0.2,-0.2],"f":"Señala que una meta se bloqueó.","s":"Divide la meta en partes pequeñas y pide ayuda.","h":"La frustración aparece cuando el cerebro esperaba una recompensa (dopamina) que no llegó: es un error de predicción."},{"k":"culpa","e":"😔","l":"Culpa","c":"#A8715A","v":[0.5,0.1,-0.4,-0.5,-0.2,-0.2],"f":"Nos mueve a reparar un daño.","s":"Transforma la culpa en un compromiso concreto.","h":"La culpa surge cuando sentimos que nuestras acciones dañaron algo importante; en pequeñas dosis motiva a reparar."},{"k":"impotencia","e":"😞","l":"Impotencia","c":"#6C7A89","v":[0.7,0.2,-0.6,-0.5,-0.2,-0.3],"f":"Indica que sentimos que no tenemos control.","s":"Actúa en lo pequeño y hazlo en grupo.","h":"La sensación de no tener control es uno de los factores que más eleva la respuesta de estrés, según estudios sobre estrés crónico."},{"k":"indiferencia","e":"😐","l":"Indiferencia","c":"#A0A8B5","v":[-0.1,-0.3,-0.4,-0.2,-0.2,0.1],"f":"Puede ser un escudo ante lo abrumador.","s":"Acércate al tema por una historia cercana a ti.","h":"A veces la indiferencia es una forma de protegerse: ante información abrumadora, el cerebro \"baja el volumen\" emocional."},{"k":"aburrimiento","e":"🥱","l":"Aburrimiento","c":"#B8A44D","v":[0.1,-0.3,-0.6,-0.2,-0.1,0.3],"f":"Avisa que falta reto o sentido.","s":"Busca un desafío o cambia de actividad.","h":"El aburrimiento aparece cuando la tarea no ofrece ni reto ni novedad y el sistema de recompensa \"se apaga\"."},{"k":"soledad","e":"🌧️","l":"Soledad","c":"#5C6B8A","v":[0.5,0,-0.4,-0.5,-0.7,-0.1],"f":"Nos recuerda que necesitamos a otros.","s":"Busca a alguien con quien hablar o un espacio comunitario.","h":"Sentirse solo activa circuitos del cerebro que en parte se solapan con los del dolor físico; por eso \"duele\"."}];
+const HK=['cortisol','adrenalina','dopamina','serotonina','oxitocina','melatonina'];
+const HM={cortisol:['Cortisol','#FF6B6B','estrés y alerta'],adrenalina:['Adrenalina','#FF9F43','activación rápida'],dopamina:['Dopamina','#22B8F0','motivación y recompensa'],serotonina:['Serotonina','#22C58B','bienestar y ánimo'],oxitocina:['Oxitocina','#FF5C9D','vínculo y confianza'],melatonina:['Melatonina','#7C5CFF','sueño y descanso']};
+const EM={};EMOS.forEach(e=>EM[e.k]=e);
+const AG=['calma','alegria','curiosidad','esperanza','gratitud','orgullo','asombro'],NE=['indiferencia','aburrimiento'];
+const SITS=[
+ {i:"💧",t:"Racionamiento de agua",x:"Anuncian racionamiento en tu barrio: dos días a la semana sin agua. Debes almacenar, madrugar y reorganizar tu casa, tu rutina y tus clases alrededor de los cortes."},
+ {i:"💡",t:"Racionamiento de luz",x:"Hay cortes de energía programados justo en tus horas de clase. Tenías planeada una actividad con computador y proyector, y no hay luz ni conexión."},
+ {i:"🔥",t:"Calor en el aula",x:"Tu salón supera los 30 °C en las tardes de temporada seca. Terminas la jornada agotado y con dolor de cabeza, y no hay presupuesto para adecuar nada."},
+ {i:"🌧️",t:"Lluvias extremas",x:"Tras días de lluvias intensas, la vía que usas para llegar al colegio queda inundada. Llegas tarde y empapado, o simplemente no puedes llegar."},
+ {i:"🌫️",t:"Humo de incendios",x:"Los incendios forestales cubren la ciudad de humo. El aire huele a quemado, te arde la garganta y te recomiendan no salir, pero tienes que ir a trabajar."},
+ {i:"🥔",t:"Costo de vida",x:"Las sequías y las heladas encarecen los alimentos, y el agua y la luz también suben. Tu salario rinde menos y tienes que recortar gastos en tu hogar."},
+ {i:"📱",t:"Desinformación viral",x:"En el grupo de WhatsApp de tu familia circula un video que afirma que “el calentamiento global es un invento”. Varios lo reenvían y esperan tu opinión como docente."},
+ {i:"🤖",t:"IA y consumo de agua",x:"Usas IA a diario para planear tus clases. Lees que los centros de datos que la sostienen consumen enormes cantidades de agua y energía, mientras tu barrio está en racionamiento."},
+ {i:"🌍",t:"El mundo que heredan",x:"Piensas en tus hijos, sobrinos o en las nuevas generaciones: más calor, menos agua y fenómenos extremos más frecuentes. Te preguntas qué mundo recibirán."},
+ {i:"🌳",t:"Acción colectiva",x:"Vecinos y colegas organizan una jornada de recolección de agua lluvia y siembra de árboles en el barrio. Te invitan a liderar una parte."}
+];
+const API=(window.TALLER_API||'').trim();
+const $=id=>document.getElementById(id);
+const show=id=>{['s-intro','s-chk','s-chkres','s-sit','s-end'].forEach(s=>$(s).classList.toggle('hide',s!==id));window.scrollTo(0,0)};
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+let pid=ls('tdoc_pid'); if(!pid){pid='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);ls('tdoc_pid',pid)}
+let ST=ls('tdoc_state')||{chk:null,ans:[]};
+const save=()=>ls('tdoc_state',ST);
+
+/* ---------- envío ---------- */
+function localRow(r){const a=ls('taller_local')||[];a.push(r);ls('taller_local',a)}
+async function send(payload){
+  payload.pid=pid;payload.ts=Date.now();
+  if(!API){ (payload.rows||[]).forEach(localRow); return true }
+  for(let k=0;k<3;k++){
+    try{await fetch(API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});return true}
+    catch(e){await new Promise(r=>setTimeout(r,800*(k+1)))}
+  }
+  const q=ls('tdoc_queue')||[];q.push(payload);ls('tdoc_queue',q);return false;
+}
+async function flush(){const q=ls('tdoc_queue')||[];if(!q.length||!API)return;ls('tdoc_queue',[]);for(const p of q){await send(p)}}
+window.addEventListener('online',flush);
+
+/* ---------- utilidades de cuerpo ---------- */
+function hormBars(vec,scale){return HK.map((h,i)=>{const v=Math.max(-1,Math.min(1,vec[i]*(scale||1)));const w=Math.abs(v)*50;const left=v>=0?50:50-w;
+ return `<div class="hb"><span>${HM[h][0]}</span><div class="tr"><div class="fl" style="left:${left}%;width:${w}%;background:${HM[h][1]}"></div></div><span class="v">${v>0?'+':''}${Math.round(v*100)}</span></div>`}).join('')}
+function topHorm(vec,n){return HK.map((h,i)=>[h,vec[i]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,n).filter(x=>Math.abs(x[1])>=.15)}
+function arrow(v){return v>0?'↑':'↓'}
+function chips(el,onpick){el.innerHTML=EMOS.map(e=>`<div class="chip" data-k="${e.k}"><span class="em">${e.e}</span>${e.l}</div>`).join('');
+ el.onclick=ev=>{const c=ev.target.closest('.chip');if(!c)return;[...el.children].forEach(x=>x.classList.remove('on'));c.classList.add('on');onpick(c.dataset.k)}}
+
+/* ---------- check-in ---------- */
+let chkPick=null;
+$('go').onclick=()=>show('s-chk');
+chips($('chk-chips'),k=>{chkPick=k;$('chk-ok').disabled=false});
+$('chk-int').oninput=e=>$('chk-int-v').textContent=e.target.value;
+$('chk-ok').onclick=async()=>{
+  const int=+$('chk-int').value; ST.chk={emo:chkPick,int};save();
+  send({tipo:'checkin',rows:[{tipo:'checkin',q:0,emo:chkPick,int}],emo:chkPick,int});
+  renderChkRes();
+};
+async function groupMini(){
+  if(!API)return '';
+  try{const r=await fetch(API+'?t='+Date.now());const d=await r.json();const c=d.checkin||{};const tot=Object.values(c).reduce((a,b)=>a+b.c,0);if(!tot)return '';
+   const rows=Object.entries(c).sort((a,b)=>b[1].c-a[1].c).slice(0,5);
+   return `<div class="card"><b>👥 Así va el grupo (${tot})</b>${rows.map(([k,v])=>`<div class="gbar"><span>${EM[k]?EM[k].l:k}</span><i style="width:${Math.max(4,v.c/rows[0][1].c*100)}%;background:${EM[k]?EM[k].c:'#888'}"></i><span>${v.c}</span></div>`).join('')}</div>`}catch(e){return ''}
+}
+async function renderChkRes(){
+  const e=EM[ST.chk.emo], sc=ST.chk.int/6;
+  $('s-chkres').innerHTML=`<h1>${e.e} ${e.l}</h1>
+   <p class="mut">Intensidad ${ST.chk.int}/10 · Así se relaciona con tu cuerpo:</p>
+   <div class="card"><b>Efecto hormonal estimado</b>${hormBars(e.v,sc)}
+   <p class="mut" style="margin-top:10px">Modelo educativo simplificado: muestra hacia dónde empuja cada hormona, no una medición.</p></div>
+   <div class="card"><p><b>¿Para qué sirve?</b> ${e.f}</p><p><b>Dato del cuerpo:</b> ${e.h}</p><p><b>Para regularla:</b> ${e.s}</p></div>
+   <div id="grp"></div>
+   <button class="btn" id="to-sit">Ahora, 10 situaciones →</button>`;
+  show('s-chkres');$('to-sit').onclick=startSits;
+  groupMini().then(h=>{if($('grp'))$('grp').innerHTML=h});
+}
+
+/* ---------- situaciones ---------- */
+let cur=0,pick=null;
+function startSits(){cur=Math.min(ST.ans.length,SITS.length-1);if(ST.ans.length>=SITS.length){return finish()}showSit();show('s-sit')}
+function showSit(){
+  pick=null;const s=SITS[cur];
+  $('sit-n').textContent=`Situación ${cur+1} de ${SITS.length}`;$('sit-bar').style.width=(cur/SITS.length*100)+'%';
+  $('sit-text').innerHTML=`<b>${s.i} ${s.t}</b>${s.x}`;
+  [...$('sit-chips').children].forEach(x=>x.classList.remove('on'));$('sit-int').classList.remove('show');$('sit-hint').classList.remove('hide');window.scrollTo(0,0);
+}
+chips($('sit-chips'),k=>{pick=k;$('sit-int').classList.add('show');$('sit-hint').classList.add('hide');$('sit-int').scrollIntoView({block:'nearest',behavior:'smooth'})});
+$('sit-int').onclick=ev=>{const b=ev.target.closest('button');if(!b||!pick)return;
+  const a={q:cur+1,emo:pick,int:+b.dataset.i};ST.ans[cur]=a;save();
+  send({tipo:'sit',rows:[{tipo:'sit',q:a.q,emo:a.emo,int:a.int}],q:a.q,emo:a.emo,int:a.int});
+  cur++; if(cur>=SITS.length)finish(); else showSit();
+};
+
+/* ---------- final ---------- */
+function finish(){
+  const vec=[0,0,0,0,0,0];let n=0;ST.ans.forEach(a=>{if(!a)return;const e=EM[a.emo];e.v.forEach((x,i)=>vec[i]+=x*a.int/10);n++});
+  for(let i=0;i<6;i++)vec[i]=vec[i]/Math.max(1,n)*1.6;
+  const des=ST.ans.filter(a=>a&&!AG.includes(a.emo)&&!NE.includes(a.emo)).length;
+  const th=topHorm(vec,3).map(([h,v])=>`<span class="tag" style="border:1px solid ${HM[h][1]}">${arrow(v)} ${HM[h][0]}</span>`).join('');
+  $('s-end').innerHTML=`<h1>🧬 Tu cuerpo ante estas 10 situaciones</h1>
+   <p class="mut">${des} de 10 situaciones te generaron una emoción desagradable.</p>
+   <div class="card"><b>Perfil hormonal estimado (promedio)</b>${hormBars(vec,1)}<p style="margin-top:8px">${th}</p></div>
+   <div class="card"><b>Lo que pasó en tu cuerpo</b>
+    <p>Cuando una situación te preocupa o te molesta, el <b>hipotálamo</b> activa la <b>hipófisis</b> y esta ordena a las <b>glándulas suprarrenales</b> liberar <b>adrenalina</b> (respuesta rápida) y <b>cortisol</b> (alerta sostenida). Si en cambio sientes esperanza o curiosidad, aumenta la <b>dopamina</b>, y la <b>oxitocina</b> aparece cuando hay vínculo y acción conjunta.</p>
+    <p class="mut">Es el mismo eje del estrés que trabajaron nuestros estudiantes con situaciones de agua, calor y noticias.</p></div>
+   <div class="card"><b>Tus reacciones</b>${ST.ans.map((a,i)=>{if(!a)return '';const e=EM[a.emo],t=topHorm(e.v,2).map(([h,v])=>`${arrow(v)}${HM[h][0]}`).join(' ');return `<div class="row"><span class="e">${e.e}</span><div><b>${SITS[i].t}</b><br><span class="mut">${e.l} · ${t}</span></div></div>`}).join('')}</div>
+   <p class="note">Mira la pantalla del salón: ahí está el resultado de todo el grupo. Gracias por participar 💙</p>
+   <button class="btn sec" id="again">Responder de nuevo</button>`;
+  show('s-end');
+  $('again').onclick=()=>{ST={chk:null,ans:[]};save();pid='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);ls('tdoc_pid',pid);show('s-intro')};
+}
+
+/* ---------- arranque / reanudar ---------- */
+flush();
+if(ST.ans.filter(Boolean).length>=SITS.length)finish();
+else if(ST.chk&&ST.ans.length>0){startSits()}
+else if(ST.chk){renderChkRes()}
+</script></body></html>
